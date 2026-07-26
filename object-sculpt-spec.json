@@ -1,0 +1,3698 @@
+{
+  "targetName": "White Hibiscus Flower",
+  "targetId": "white-hibiscus-flower",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "assets/IMG_3991_nobg.png",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "conditional",
+  "scores": {
+    "object_isolation": 0,
+    "silhouette_readability": 0,
+    "depth_inference": 0,
+    "primitive_decomposition": 0,
+    "material_procedurality": 0,
+    "occlusion_risk": 0,
+    "interaction_fit": 0
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "flower-bloom",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "organic",
+        "radial-symmetry-5fold",
+        "funnel-form",
+        "thin-membrane-surface"
+      ],
+      "structureKind": [
+        "layered-overlapping-petals",
+        "fused-staminal-column-monadelphous",
+        "calyx-cup",
+        "cylindrical-pedicel-stem"
+      ],
+      "motionPotential": [
+        "petal-sway",
+        "stem-bend",
+        "petal-unfurl"
+      ],
+      "materialFamilies": [
+        "translucent-crepe-petal-membrane",
+        "waxy-cream-stamen-column",
+        "matte-cream-anther-clusters",
+        "matte-green-calyx-and-stem"
+      ],
+      "notes": "Single hibiscus/rose-mallow bloom (Malvaceae): 5 broad overlapping funnel-shaped petals, white fading to a sharp deep-magenta/crimson throat blotch, radial crepe-paper veining, ruffled torn edges, water droplets on surface. Central monadelphous staminal column (fused filament tube) rising from throat with cream anther clusters along its length and a 5-lobed branching stigma at the tip. Green pointed calyx sepals cup the petal base, tapering into a green cylindrical pedicel/stem."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 3,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 3,
+        "materialLayerCount": 2,
+        "localDetailDensity": 3,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 1
+      },
+      "estimatedCounts": {
+        "macroComponents": 4,
+        "mesoComponents": 12,
+        "microFeatureGroups": 5,
+        "materialLayers": 4,
+        "repetitionSystems": 3
+      },
+      "reasoning": [
+        "5 overlapping petals (repetition system) each with radial vein micro-detail and a gradient color blotch.",
+        "Staminal column is a distinct fused tube component with its own repeated anther clusters (second repetition system) and a branching 5-lobe stigma tip.",
+        "Calyx is a 5-sepal repetition system (third system) cupping the petal base.",
+        "Stem/pedicel is a simple cylindrical macro component but adds hierarchy depth (stem -> calyx -> petal whorl -> column)."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "petal-radial-vein-lines",
+          "zone": "petal",
+          "kind": "linework",
+          "mapsTo": {
+            "ref": "petal-radial-vein-lines"
+          }
+        },
+        {
+          "id": "petal-ruffled-torn-edge",
+          "zone": "petal-rim",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "petal-ruffled-torn-edge"
+          }
+        },
+        {
+          "id": "petal-base-color-gradient-white-to-crimson",
+          "zone": "petal-throat",
+          "kind": "stain",
+          "mapsTo": {
+            "ref": "petal-base-color-gradient-white-to-crimson"
+          }
+        },
+        {
+          "id": "petal-crepe-paper-micro-bump",
+          "zone": "petal-surface",
+          "kind": "ridge",
+          "mapsTo": {
+            "ref": "petal-crepe-paper-micro-bump"
+          }
+        },
+        {
+          "id": "water-droplet-specular-dots",
+          "zone": "petal-surface",
+          "kind": "gloss",
+          "mapsTo": {
+            "ref": "water-droplet-specular-dots"
+          }
+        },
+        {
+          "id": "staminal-column-fused-tube",
+          "zone": "throat-center",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "staminal-column-fused-tube"
+          }
+        },
+        {
+          "id": "anther-cream-clusters-along-column",
+          "zone": "staminal-column",
+          "kind": "groove",
+          "mapsTo": {
+            "ref": "anther-cream-clusters-along-column"
+          }
+        },
+        {
+          "id": "stigma-five-lobe-branch-tips",
+          "zone": "column-tip",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "stigma-five-lobe-branch-tips"
+          }
+        },
+        {
+          "id": "calyx-pointed-green-sepals",
+          "zone": "flower-base",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "calyx-pointed-green-sepals"
+          }
+        },
+        {
+          "id": "pedicel-stem-cylindrical",
+          "zone": "stem",
+          "kind": "ridge",
+          "mapsTo": {
+            "ref": "pedicel-stem-cylindrical"
+          }
+        },
+        {
+          "id": "deep-magenta-throat-blotch-sharp-edge",
+          "zone": "petal-throat",
+          "kind": "stain",
+          "mapsTo": {
+            "ref": "deep-magenta-throat-blotch-sharp-edge"
+          }
+        },
+        {
+          "id": "petal-translucency-backlit-veins",
+          "zone": "petal-surface",
+          "kind": "emissive",
+          "mapsTo": {
+            "ref": "petal-translucency-backlit-veins"
+          }
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/IMG_3991_nobg.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 3,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "macro silhouette and proportions",
+      "primary material albedo/roughness response",
+      "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+      "most recognizable local features"
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "front",
+      "three-quarter",
+      "side",
+      "thickness-axis",
+      "long-axis"
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "overall-silhouette",
+      "name": "Overall silhouette and proportion system",
+      "tier": "critical",
+      "passIds": [
+        "blockout"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "root"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "primary-structure",
+      "name": "Primary identity-defining structure",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "form-refinement"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "root"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "reference-material-system",
+      "name": "Primary reference material and surface response",
+      "tier": "critical",
+      "passIds": [
+        "material-pass",
+        "surface-pass"
+      ],
+      "minimumScore": 0.75,
+      "mustPass": true,
+      "componentRefs": [
+        "root"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "petal-corolla-system",
+      "name": "Petal whorl form, gradient, and translucency",
+      "tier": "critical",
+      "passIds": [
+        "form-refinement",
+        "material-pass"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "petalWhorl",
+        "petal"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "staminal-column-system",
+      "name": "Staminal column, anther clusters, and stigma lobes",
+      "tier": "important",
+      "passIds": [
+        "form-refinement",
+        "material-pass"
+      ],
+      "minimumScore": 0.65,
+      "mustPass": false,
+      "componentRefs": [
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "blockout",
+    "completedPasses": [],
+    "lastCompletedPass": "",
+    "blockedReason": "blockout requires a browser screenshot and self-correction review before structural-pass unlocks",
+    "nextRequiredEvidence": [
+      "blockout browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet",
+      "AI vision score >= 0.7 with layer scores and mismatch critique",
+      "critical semantic feature scores from the same image pair meeting their individual thresholds",
+      "reviewHistory entry for blockout with action=continue"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "Hidden back side of petals is assumed to mirror the front venation/color pattern at lower saturation, consistent with typical Malvaceae petal translucency (single-photo limitation).",
+    "Exact species/cultivar not confirmed; geometry generalized to a Hibiscus/Hibiscus-mutabilis-type bloom with 5 petals and a monadelphous column.",
+    "Stem thickness and full plant context beyond the visible pedicel are approximated since no wider-plant reference view was supplied."
+  ],
+  "coordinateFrame": {
+    "front": "camera-facing side in the reference image",
+    "up": "image up direction",
+    "scaleReference": "unit scale; adjust after first browser render"
+  },
+  "silhouette": {
+    "boundingShape": "Wide funnel/trumpet bloom opening upward-outward from a narrow green throat base; roughly 1.3x wider than tall at full bloom.",
+    "aspectRatios": [
+      "bloom width:height ~= 1.3:1",
+      "stem length:bloom height ~= 1.6:1"
+    ],
+    "symmetry": "5-fold radial (actinomorphic) around the vertical bloom axis; stem/pedicel breaks perfect symmetry with a slight lean.",
+    "dominantCurves": [
+      "concave-to-convex S-curve per petal from throat to ruffled outer rim",
+      "column arcing slightly off the vertical axis at the tip (stigma lobes splay outward)",
+      "gentle taper of the cylindrical stem"
+    ],
+    "negativeSpaces": [
+      "gaps between overlapping petal lobes near the outer rim",
+      "open throat cavity behind the staminal column"
+    ],
+    "landmarks": [
+      "5 petal apex notches at outer rim",
+      "sharp white-to-magenta color boundary at throat",
+      "staminal column exit point at throat center",
+      "5-lobed stigma tip",
+      "calyx sepal points below petal base"
+    ]
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "view": "primary-three-quarter",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0,
+        "units": "normalized"
+      },
+      "observations": [
+        "5 broad, overlapping, obovate-funnel petals form the bloom; petal surface reads as thin, semi-translucent crepe-paper membrane with fine radial vein lines running from throat to rim.",
+        "Petal color is white at the outer 2/3, transitioning to pale pink then a sharply-bounded deep magenta/crimson blotch at the throat base.",
+        "Petal outer rim is irregular/ruffled with small torn notches, not a smooth curve.",
+        "Small clear water droplets sit on the petal surface, each catching a bright specular highlight.",
+        "A central column (monadelphous staminal tube) rises from the throat: pale cream-white filament tube with clustered cream/pale-yellow anthers bunched along its upper half.",
+        "The column tip splits into 5 slender style branches ending in small white stigma lobes.",
+        "A green calyx of pointed sepals cups the base of the petals, visible where petals separate.",
+        "A green cylindrical pedicel/stem extends down from the calyx, slightly ribbed/fibrous in texture.",
+        "Lighting is soft outdoor overcast/diffuse daylight -- broad soft highlights, minimal hard specular except on water droplets and the waxy column."
+      ],
+      "confidence": 0.85
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "White Hibiscus Flower",
+      "level": "macro",
+      "role": "pivot-group-no-geometry",
+      "importance": 1.0,
+      "confidence": 0.8,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Root is a pure Object3D group parenting stem, calyx, petal whorl, and staminal column; carries no geometry itself.",
+      "geometryDescriptor": {
+        "topologyIntent": "empty group / organizational pivot",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 0.001,
+        "height": 0.001,
+        "depth": 0.001,
+        "units": "relative",
+        "confidence": 0.7
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": null,
+      "materialLayers": [],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0,
+        "microRoughness": 0,
+        "bumpAmplitude": 0,
+        "normalPattern": "",
+        "displacementPattern": "",
+        "occlusionPattern": "",
+        "edgeWearPattern": "",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "structural",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(138, 122, 95, 1.0)",
+        "secondaryAlbedo": "rgba(138, 122, 95, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.3
+      }
+    },
+    {
+      "id": "stem",
+      "name": "Pedicel / stem",
+      "level": "macro",
+      "role": "support",
+      "importance": 0.5,
+      "confidence": 0.75,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Solid tapered organic cylinder body (not a hollow shell or fiber strand); assembled-solid with continuous-cylinder primitive and bend deformation captures the pedicel's tapered, slightly curved solid form.",
+      "geometryDescriptor": {
+        "topologyIntent": "tapered cylinder, 12 radial segments, 6 height segments for slight bend",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [
+          "slight-bend-toward-camera"
+        ],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentSocket": "root-origin",
+        "localStart": [
+          0,
+          0,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.9,
+          0
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.09,
+        "height": 0.9,
+        "depth": 0.09,
+        "units": "relative",
+        "confidence": 0.7
+      },
+      "transform": {
+        "position": [
+          0,
+          -1.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.05
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "stem",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0.45,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": true,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "capsule",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.09,
+            0.9,
+            0.09
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "stemCalyx",
+      "materialLayers": [
+        "stemCalyx"
+      ],
+      "deformations": [
+        "slight-bend"
+      ],
+      "joints": [],
+      "seams": [
+        "stem-calyx-seam"
+      ],
+      "localFeatures": [
+        {
+          "id": "pedicel-stem-cylindrical",
+          "note": "Tapered cylindrical green stem, slightly ribbed."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.65,
+        "microRoughness": 0.15,
+        "bumpAmplitude": 0.01,
+        "normalPattern": "longitudinal-ribbing",
+        "displacementPattern": "none",
+        "occlusionPattern": "base-darkening",
+        "edgeWearPattern": "none",
+        "notes": "Matches stemCalyx material meso ribbing band."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "pedicel-stem-cylindrical"
+      ],
+      "fidelityTier": "structural",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(62, 107, 51, 1.0)",
+        "secondaryAlbedo": "rgba(46, 83, 37, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.7
+      }
+    },
+    {
+      "id": "calyxGroup",
+      "name": "Calyx (sepal whorl)",
+      "level": "meso",
+      "role": "pivot-group-no-geometry",
+      "importance": 0.4,
+      "confidence": 0.7,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Pivot group parenting the 5 repeated calyx sepals at the top of the stem.",
+      "geometryDescriptor": {
+        "topologyIntent": "empty group, sepals attach via repetitionSystems",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "stem",
+      "attachment": {
+        "parentSocket": "stem-top",
+        "localStart": [
+          0,
+          0.45,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.55,
+          0
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.03,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.001,
+        "height": 0.001,
+        "depth": 0.001,
+        "units": "relative",
+        "confidence": 0.6
+      },
+      "transform": {
+        "position": [
+          0,
+          0.45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "calyx",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": null,
+      "materialLayers": [],
+      "deformations": [],
+      "joints": [],
+      "seams": [
+        "stem-calyx-seam"
+      ],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0,
+        "microRoughness": 0,
+        "bumpAmplitude": 0,
+        "normalPattern": "",
+        "displacementPattern": "",
+        "occlusionPattern": "",
+        "edgeWearPattern": "",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "structural",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(138, 122, 95, 1.0)",
+        "secondaryAlbedo": "rgba(138, 122, 95, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.3
+      }
+    },
+    {
+      "id": "calyxSepal",
+      "name": "Calyx sepal (repeated x5)",
+      "level": "meso",
+      "role": "support-cup-segment",
+      "importance": 0.4,
+      "confidence": 0.65,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Solid pointed sepal body, thin but volumetric at the base, modeled as a flattened solid cone rather than a shell.",
+      "geometryDescriptor": {
+        "topologyIntent": "flattened elongated cone, 6 radial segments, tapered to sharp tip",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [
+          "flatten-along-one-axis",
+          "slight-outward-curl"
+        ],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "calyxGroup",
+      "attachment": {
+        "parentSocket": "calyx-center",
+        "localStart": [
+          0,
+          0,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.22,
+          0
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.05,
+        "height": 0.22,
+        "depth": 0.015,
+        "units": "relative",
+        "confidence": 0.6
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.08
+        ],
+        "rotation": [
+          0.3,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "calyx-sepal",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "none",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "stemCalyx",
+      "materialLayers": [
+        "stemCalyx"
+      ],
+      "deformations": [
+        "outward-curl"
+      ],
+      "joints": [],
+      "seams": [
+        "sepal-overlap-seam"
+      ],
+      "localFeatures": [
+        {
+          "id": "calyx-pointed-green-sepals",
+          "note": "Sharp pointed tip, midrib ridge, slightly lighter yellow-green at tip."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.65,
+        "microRoughness": 0.2,
+        "bumpAmplitude": 0.01,
+        "normalPattern": "midrib-ridge",
+        "displacementPattern": "none",
+        "occlusionPattern": "tip-none-base-shadowed",
+        "edgeWearPattern": "none",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "calyx-pointed-green-sepals"
+      ],
+      "fidelityTier": "structural",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(62, 107, 51, 1.0)",
+        "secondaryAlbedo": "rgba(92, 138, 71, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.65
+      }
+    },
+    {
+      "id": "petalWhorl",
+      "name": "Petal whorl (corolla)",
+      "level": "macro",
+      "role": "pivot-group-no-geometry",
+      "importance": 1.0,
+      "confidence": 0.85,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Pivot group parenting the 5 repeated petals; the bloom's dominant identity-defining structure.",
+      "geometryDescriptor": {
+        "topologyIntent": "empty group, petals attach via repetitionSystems",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "calyxGroup",
+      "attachment": {
+        "parentSocket": "calyx-top",
+        "localStart": [
+          0,
+          0.15,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.2,
+          0
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.03,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.001,
+        "height": 0.001,
+        "depth": 0.001,
+        "units": "relative",
+        "confidence": 0.8
+      },
+      "transform": {
+        "position": [
+          0,
+          0.15,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "petal-whorl",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": null,
+      "materialLayers": [],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0,
+        "microRoughness": 0,
+        "bumpAmplitude": 0,
+        "normalPattern": "",
+        "displacementPattern": "",
+        "occlusionPattern": "",
+        "edgeWearPattern": "",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "structural",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(138, 122, 95, 1.0)",
+        "secondaryAlbedo": "rgba(138, 122, 95, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.3
+      }
+    },
+    {
+      "id": "petal",
+      "name": "Petal (repeated x5)",
+      "level": "meso",
+      "role": "primary-display-segment",
+      "importance": 1.0,
+      "confidence": 0.8,
+      "primitive": "extrude",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "Thin curved membrane draped/conforming into a funnel shape -- a conforming-shell (double-sided thin surface) rather than a rigid solid, matching the crepe-paper translucency visible in the reference.",
+      "geometryDescriptor": {
+        "topologyIntent": "THREE.Shape obovate outline (ruffled rim) extruded with near-zero depth then bent along a funnel curve (bezier lathe-like bend from throat-narrow to rim-wide), 24x16 subdivision for vein displacement",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [
+          "funnel-curve-bend",
+          "radial-vein-displacement",
+          "rim-ruffle-noise",
+          "slight-outward-cup"
+        ],
+        "uvStrategy": "per-petal UV: V=0 at throat, V=1 at outer rim; U around petal width, used to drive radial gradient and vein bump",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "petalWhorl",
+      "attachment": {
+        "parentSocket": "petal-whorl-center",
+        "localStart": [
+          0,
+          0,
+          0
+        ],
+        "localEnd": [
+          0,
+          1.0,
+          0.15
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.04,
+        "gapTolerance": 0.01
+      },
+      "dimensions": {
+        "width": 0.85,
+        "height": 1.0,
+        "depth": 0.25,
+        "units": "relative",
+        "confidence": 0.75
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.9,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "petal",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": true,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "none",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "petal-whorl",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "petalMembrane",
+      "materialLayers": [
+        "petalMembrane"
+      ],
+      "deformations": [
+        "funnel-bend",
+        "vein-displacement",
+        "rim-ruffle"
+      ],
+      "joints": [],
+      "seams": [
+        "petal-overlap-seam-left",
+        "petal-overlap-seam-right"
+      ],
+      "localFeatures": [
+        {
+          "id": "petal-radial-vein-lines",
+          "note": "8-10 radial vein ridges from throat to rim, bump-mapped and lightly displaced."
+        },
+        {
+          "id": "petal-ruffled-torn-edge",
+          "note": "Irregular rim via low-frequency noise on outer boundary vertices, not a smooth arc."
+        },
+        {
+          "id": "petal-base-color-gradient-white-to-crimson",
+          "note": "Sharp magenta throat blotch feathering to white, driven by petal-local V coordinate."
+        },
+        {
+          "id": "petal-translucency-backlit-veins",
+          "note": "MeshPhysicalMaterial transmission so veins read through the membrane under backlight."
+        },
+        {
+          "id": "water-droplet-specular-dots",
+          "note": "6-10 scattered raised specular dot details per petal."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.55,
+        "microRoughness": 0.15,
+        "bumpAmplitude": 0.015,
+        "normalPattern": "radial-vein+crepe-fiber",
+        "displacementPattern": "rim-ruffle+vein-ridge",
+        "occlusionPattern": "overlap-seam-darkening",
+        "edgeWearPattern": "none",
+        "notes": "Ties to petalMembrane material surfaceFrequencyBands."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "petal-radial-vein-lines",
+        "petal-ruffled-torn-edge",
+        "petal-base-color-gradient-white-to-crimson",
+        "petal-translucency-backlit-veins",
+        "water-droplet-specular-dots"
+      ],
+      "fidelityTier": "form-refined",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(251, 251, 250, 1.0)",
+        "secondaryAlbedo": "rgba(176, 17, 63, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.8,
+        "colorGradient": {
+          "type": "radial",
+          "stops": [
+            {
+              "position": 0.0,
+              "color": "rgba(176, 17, 63, 1.0)"
+            },
+            {
+              "position": 0.18,
+              "color": "rgba(246, 217, 227, 1.0)"
+            },
+            {
+              "position": 1.0,
+              "color": "rgba(251, 251, 250, 1.0)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "staminalColumn",
+      "name": "Staminal column (fused filament tube)",
+      "level": "macro",
+      "role": "primary-display-secondary",
+      "importance": 0.8,
+      "confidence": 0.75,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Solid fused filament tube with a gentle arc; assembled-solid with a curved cylinder/tube primitive captures the waxy solid column.",
+      "geometryDescriptor": {
+        "topologyIntent": "TubeGeometry along a gentle bezier curve, 10 radial segments, 20 length segments",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [
+          "gentle-forward-arc"
+        ],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "petalWhorl",
+      "attachment": {
+        "parentSocket": "throat-center",
+        "localStart": [
+          0,
+          0,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.55,
+          0.05
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.03,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.05,
+        "height": 0.55,
+        "depth": 0.05,
+        "units": "relative",
+        "confidence": 0.7
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "staminal-column",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0.28,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "capsule",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.05,
+            0.55,
+            0.05
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "stamenColumn",
+      "materialLayers": [
+        "stamenColumn"
+      ],
+      "deformations": [
+        "forward-arc"
+      ],
+      "joints": [],
+      "seams": [
+        "column-throat-seam"
+      ],
+      "localFeatures": [
+        {
+          "id": "staminal-column-fused-tube",
+          "note": "Smooth pale cream tube rising from throat, gentle forward arc."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.3,
+        "microRoughness": 0.1,
+        "bumpAmplitude": 0.008,
+        "normalPattern": "longitudinal-ribbing",
+        "displacementPattern": "none",
+        "occlusionPattern": "anther-attach-shadowing",
+        "edgeWearPattern": "none",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "staminal-column-fused-tube"
+      ],
+      "fidelityTier": "form-refined",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(244, 240, 220, 1.0)",
+        "secondaryAlbedo": "rgba(237, 230, 194, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.7
+      }
+    },
+    {
+      "id": "antherCluster",
+      "name": "Anther cluster (repeated along column)",
+      "level": "micro",
+      "role": "primary-display-micro-detail",
+      "importance": 0.5,
+      "confidence": 0.6,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Small solid clumped blob mass of fused anthers, not a shell or strand; assembled-solid instanced cluster.",
+      "geometryDescriptor": {
+        "topologyIntent": "3-4 overlapping low-poly spheres per cluster with noise-displaced surface",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "staminalColumn",
+      "attachment": {
+        "parentSocket": "column-surface-along-length",
+        "localStart": [
+          0,
+          0,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.03,
+          0
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.015,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.045,
+        "height": 0.035,
+        "depth": 0.045,
+        "units": "relative",
+        "confidence": 0.55
+      },
+      "transform": {
+        "position": [
+          0.02,
+          0.3,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "anther-cluster",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "none",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "antherCream",
+      "materialLayers": [
+        "antherCream"
+      ],
+      "deformations": [
+        "noise-displace"
+      ],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "anther-cream-clusters-along-column",
+          "note": "Granular cream/pale-yellow clumps scattered densely on the upper half of the column."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.85,
+        "microRoughness": 0.3,
+        "bumpAmplitude": 0.02,
+        "normalPattern": "granular-noise",
+        "displacementPattern": "none",
+        "occlusionPattern": "deep-clump-shadow",
+        "edgeWearPattern": "none",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "anther-cream-clusters-along-column"
+      ],
+      "fidelityTier": "form-refined",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(240, 228, 168, 1.0)",
+        "secondaryAlbedo": "rgba(232, 217, 122, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.6
+      }
+    },
+    {
+      "id": "stigmaLobe",
+      "name": "Stigma lobe (repeated x5 at column tip)",
+      "level": "micro",
+      "role": "primary-display-micro-detail",
+      "importance": 0.5,
+      "confidence": 0.6,
+      "primitive": "capsule",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Small solid rounded club-shaped branch tip; assembled-solid capsule.",
+      "geometryDescriptor": {
+        "topologyIntent": "capsule, 8 radial segments, slight distal swelling",
+        "edgeTreatment": {
+          "type": "smooth",
+          "bevelRadius": 0.01,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry, recomputed after deformation"
+      },
+      "parent": "staminalColumn",
+      "attachment": {
+        "parentSocket": "column-tip",
+        "localStart": [
+          0,
+          0.55,
+          0.05
+        ],
+        "localEnd": [
+          0,
+          0.62,
+          0.08
+        ],
+        "contactType": "fused",
+        "embedDepth": 0.01,
+        "gapTolerance": 0.0
+      },
+      "dimensions": {
+        "width": 0.02,
+        "height": 0.07,
+        "depth": 0.02,
+        "units": "relative",
+        "confidence": 0.55
+      },
+      "transform": {
+        "position": [
+          0.03,
+          0.55,
+          0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0.4
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "stigma-lobe",
+        "pivot": {
+          "mode": "custom",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.6
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": true,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "none",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Simplified proxy for runtime physics."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "stamenColumn",
+      "materialLayers": [
+        "stamenColumn"
+      ],
+      "deformations": [
+        "splay-outward"
+      ],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "stigma-five-lobe-branch-tips",
+          "note": "5 slender style branches ending in small rounded white/cream stigma tips, splayed outward from the column tip."
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.1,
+        "bumpAmplitude": 0.005,
+        "normalPattern": "smooth",
+        "displacementPattern": "none",
+        "occlusionPattern": "none",
+        "edgeWearPattern": "none",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "stigma-five-lobe-branch-tips"
+      ],
+      "fidelityTier": "form-refined",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(244, 240, 220, 1.0)",
+        "secondaryAlbedo": "rgba(251, 246, 220, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.6
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "petalMembrane",
+      "name": "Petal crepe-paper membrane",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial (thin transmission)",
+      "baseColor": "#FBFBFA",
+      "color": "#FBFBFA",
+      "albedo": {
+        "dominant": "#D2E9F6",
+        "secondary": [
+          "#C8DCE7",
+          "#DCF4FD",
+          "#7E696E"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_albedo.png",
+          "url": "petalmembrane_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#D2E9F6",
+          "#C8DCE7",
+          "#DCF4FD",
+          "#7E696E",
+          "#BEBEC7"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.22,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "One UV set per petal so radial veining and gradient stay stable regardless of instance scale."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.463,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.303,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.702,
+        "variation": 0.073,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_roughness.png",
+          "url": "petalmembrane_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.199,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_normal.png",
+          "url": "petalmembrane_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_height.png",
+          "url": "petalmembrane_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.016,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_height.png",
+          "url": "petalmembrane_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "displacement": {
+        "pattern": "ruffled-rim-undulation",
+        "amplitude": 0.03,
+        "scale": 4.0,
+        "silhouetteAffects": true
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_ao.png",
+          "url": "petalmembrane_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "throat-blotch",
+          "region": "petal-base-throat",
+          "note": "Sharp-edged deep magenta (#B0113F) radial blotch, ~18% of petal length from throat, feathering into pale pink over next 15%."
+        },
+        {
+          "id": "water-droplets",
+          "region": "petal-surface-scattered",
+          "note": "6-10 small (2-5mm) raised specular dots per petal, roughness ~0.15, slight bump.",
+          "roughness": 0.12
+        },
+        {
+          "id": "rim-ruffle",
+          "region": "petal-outer-rim",
+          "note": "Irregular torn/ruffled edge via displaced rim vertices, not a smooth circular curve."
+        },
+        {
+          "id": "petal-crepe-paper-micro-bump",
+          "region": "petal-surface",
+          "note": "Fine crepe-paper fiber micro-bump across the whole petal surface, independent normal/bump map."
+        },
+        {
+          "id": "deep-magenta-throat-blotch-sharp-edge",
+          "region": "petal-base-throat",
+          "note": "Same as throat-blotch override: sharply-bounded deep magenta color stop in the radial gradient."
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "shaderNotes": [
+        "Use MeshPhysicalMaterial with transmission ~0.35, thickness ~0.05, ior 1.35 for thin translucent petal membrane look under backlight.",
+        "Drive gradient + veins from a CanvasTexture/DataTexture used as albedo only; roughness/normal are independent maps, never aliased from albedo.",
+        "side: THREE.DoubleSide required since petals are thin single-sided shells.",
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ],
+      "notes": "Primary identity material; largest visible surface area.",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/petal_crop.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_albedo.png",
+            "url": "petalmembrane_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_roughness.png",
+            "url": "petalmembrane_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_height.png",
+            "url": "petalmembrane_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_normal.png",
+            "url": "petalmembrane_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_ao.png",
+            "url": "petalmembrane_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 1314,
+          "sourceHeight": 1164,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1314,
+            "height": 1164
+          },
+          "mask": {
+            "backgroundColor": "#8C4F4E",
+            "backgroundNoise": 86.799,
+            "transparentPixelFraction": 0.3307,
+            "foregroundCoverage": 0.7039
+          },
+          "mapStats": {
+            "valueRange": 0.5231,
+            "heightP90Gradient": 0.03637,
+            "roughnessBase": 0.702,
+            "roughnessVariation": 0.073,
+            "normalStrength": 0.199,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#D2E9F6",
+            "#C8DCE7",
+            "#DCF4FD",
+            "#7E696E",
+            "#BEBEC7"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      }
+    },
+    {
+      "id": "stamenColumn",
+      "name": "Staminal column (fused filament tube)",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#F4F0DC",
+      "color": "#F4F0DC",
+      "albedo": {
+        "dominant": "#CFE3EE",
+        "secondary": [
+          "#C6CED5",
+          "#D8EFFA",
+          "#B88296"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_albedo.png",
+          "url": "stamencolumn_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#CFE3EE",
+          "#C6CED5",
+          "#D8EFFA",
+          "#B88296",
+          "#4A3E22"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.276,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          4.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "Stretch along tube length only."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.51,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.298,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.139,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.701,
+        "variation": 0.068,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_roughness.png",
+          "url": "stamencolumn_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.197,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_normal.png",
+          "url": "stamencolumn_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_height.png",
+          "url": "stamencolumn_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.016,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_height.png",
+          "url": "stamencolumn_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0.0,
+        "scale": 1.0,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_ao.png",
+          "url": "stamencolumn_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "anther-attach-shading",
+          "region": "column-upper-half",
+          "note": "Slight AO darkening and warm tint where anther clusters cluster densely."
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "shaderNotes": [
+        "MeshPhysicalMaterial with clearcoat ~0.2 for waxy sheen.",
+        "Independent roughness map from albedo.",
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ],
+      "notes": "Distinct from petal and anther materials; smoother/waxier surface response.",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/column_crop.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_albedo.png",
+            "url": "stamencolumn_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_roughness.png",
+            "url": "stamencolumn_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_height.png",
+            "url": "stamencolumn_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_normal.png",
+            "url": "stamencolumn_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_ao.png",
+            "url": "stamencolumn_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 788,
+          "sourceHeight": 1097,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 788,
+            "height": 1011
+          },
+          "mask": {
+            "backgroundColor": "#CDE6F4",
+            "backgroundNoise": 10.488,
+            "transparentPixelFraction": 0.2515,
+            "foregroundCoverage": 0.7521
+          },
+          "mapStats": {
+            "valueRange": 0.658,
+            "heightP90Gradient": 0.03516,
+            "roughnessBase": 0.701,
+            "roughnessVariation": 0.068,
+            "normalStrength": 0.197,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#CFE3EE",
+            "#C6CED5",
+            "#D8EFFA",
+            "#B88296",
+            "#4A3E22"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      }
+    },
+    {
+      "id": "antherCream",
+      "name": "Anther cluster (pollen-bearing) material",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial",
+      "baseColor": "#F0E4A8",
+      "color": "#F0E4A8",
+      "albedo": {
+        "dominant": "#C5C3A6",
+        "secondary": [
+          "#B94F6F",
+          "#CCA1C4",
+          "#C6DEEC"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_albedo.png",
+          "url": "anthercream_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#C5C3A6",
+          "#B94F6F",
+          "#CCA1C4",
+          "#C6DEEC",
+          "#C4779E"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.213,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "triplanar",
+        "repeat": [
+          3.0,
+          3.0
+        ],
+        "anisotropy": 2,
+        "texelDensityIntent": "Small instanced blobs; triplanar avoids UV seam issues at this scale."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.457,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.242,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.108,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.68,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_roughness.png",
+          "url": "anthercream_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.182,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_normal.png",
+          "url": "anthercream_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_height.png",
+          "url": "anthercream_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_height.png",
+          "url": "anthercream_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0.0,
+        "scale": 1.0,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_ao.png",
+          "url": "anthercream_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "shaderNotes": [
+        "Matte powdery finish, no clearcoat.",
+        "Independent roughness/normal from albedo.",
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ],
+      "notes": "Small repeated instances scattered along the upper staminal column.",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/anther_crop.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_albedo.png",
+            "url": "anthercream_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_roughness.png",
+            "url": "anthercream_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_height.png",
+            "url": "anthercream_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_normal.png",
+            "url": "anthercream_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_ao.png",
+            "url": "anthercream_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 578,
+          "sourceHeight": 549,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 578,
+            "height": 549
+          },
+          "mask": {
+            "backgroundColor": "#D4EAF9",
+            "backgroundNoise": 34.015,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.1159
+          },
+          "mapStats": {
+            "valueRange": 0.5065,
+            "heightP90Gradient": 0.02201,
+            "roughnessBase": 0.68,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.182,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#C5C3A6",
+            "#B94F6F",
+            "#CCA1C4",
+            "#C6DEEC",
+            "#C4779E"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      }
+    },
+    {
+      "id": "stemCalyx",
+      "name": "Stem and calyx (green plant tissue)",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial",
+      "baseColor": "#3E6B33",
+      "color": "#3E6B33",
+      "albedo": {
+        "dominant": "#222607",
+        "secondary": [
+          "#AF9B9C",
+          "#9B6F77",
+          "#7F4E51"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_albedo.png",
+          "url": "stemcalyx_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#222607",
+          "#AF9B9C",
+          "#9B6F77",
+          "#7F4E51",
+          "#4A3E26"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.233,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          3.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "Stretch ribbing along stem/sepal length."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.474,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.225,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.098,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.687,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_roughness.png",
+          "url": "stemcalyx_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.177,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_normal.png",
+          "url": "stemcalyx_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_height.png",
+          "url": "stemcalyx_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_height.png",
+          "url": "stemcalyx_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0.0,
+        "scale": 1.0,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_ao.png",
+          "url": "stemcalyx_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "sepal-tip-highlight",
+          "region": "calyx-sepal-tip",
+          "note": "Slightly lighter yellow-green at the sharp sepal tip."
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "shaderNotes": [
+        "Matte plant-tissue finish.",
+        "Independent roughness/normal from albedo.",
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ],
+      "notes": "Shared by stem and calyx sepals.",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/stem_crop.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_albedo.png",
+            "url": "stemcalyx_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_roughness.png",
+            "url": "stemcalyx_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_height.png",
+            "url": "stemcalyx_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_normal.png",
+            "url": "stemcalyx_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_ao.png",
+            "url": "stemcalyx_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 1064,
+          "sourceHeight": 660,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 77,
+            "y": 0,
+            "width": 714,
+            "height": 660
+          },
+          "mask": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundNoise": 0.0,
+            "transparentPixelFraction": 0.6401,
+            "foregroundCoverage": 0.3628
+          },
+          "mapStats": {
+            "valueRange": 0.5551,
+            "heightP90Gradient": 0.01797,
+            "roughnessBase": 0.687,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.177,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#222607",
+            "#AF9B9C",
+            "#9B6F77",
+            "#7F4E51",
+            "#4A3E26"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      }
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "petal-repetition",
+      "prototypeRef": "petal",
+      "parentRef": "petalWhorl",
+      "count": 5,
+      "distribution": "even radial array around vertical Y axis at 72-degree intervals, each petal rotated to fan outward and overlap its neighbor by ~15-20 degrees",
+      "perInstanceVariation": {
+        "rotationJitterDeg": 4.0,
+        "scaleJitter": 0.05,
+        "colorBlotchSizeJitter": 0.1
+      },
+      "instancingStrategy": "individual meshes (not GPU instancing) since each petal needs unique bend/ruffle deformation and per-petal UV gradient",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "calyx-sepal-repetition",
+      "prototypeRef": "calyxSepal",
+      "parentRef": "calyxGroup",
+      "count": 5,
+      "distribution": "even radial array around vertical Y axis at 72-degree intervals beneath the petal whorl",
+      "perInstanceVariation": {
+        "rotationJitterDeg": 3.0,
+        "scaleJitter": 0.05
+      },
+      "instancingStrategy": "individual meshes for slight per-sepal curl variation",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "anther-cluster-repetition",
+      "prototypeRef": "antherCluster",
+      "parentRef": "staminalColumn",
+      "count": 9,
+      "distribution": "scattered along the upper 55% of the column length, following the tube's curve, with slight radial angle variation around the tube circumference",
+      "perInstanceVariation": {
+        "positionAlongCurveJitter": 0.08,
+        "scaleJitter": 0.25,
+        "radialAngleJitter": 60.0
+      },
+      "instancingStrategy": "InstancedMesh for the base blob with per-instance matrix offset/scale for performance",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "stigma-lobe-repetition",
+      "prototypeRef": "stigmaLobe",
+      "parentRef": "staminalColumn",
+      "count": 5,
+      "distribution": "even radial array at 72-degree intervals around the column tip, each splayed outward at increasing angle from vertical",
+      "perInstanceVariation": {
+        "splayAngleJitter": 5.0
+      },
+      "instancingStrategy": "individual meshes since count is small and orientation differs per lobe",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root",
+        "stem",
+        "calyxGroup",
+        "calyxSepal",
+        "petalWhorl",
+        "petal",
+        "staminalColumn",
+        "antherCluster",
+        "stigmaLobe"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [],
+  "reviewHistory": [],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "role": "key",
+      "direction": "soft overhead-front, diffuse (overcast daylight)",
+      "colorTemp": "neutral-cool daylight ~6500K",
+      "intensity": 1.0
+    },
+    {
+      "role": "fill",
+      "direction": "ambient/sky bounce, low contrast",
+      "colorTemp": "cool ~7500K",
+      "intensity": 0.4
+    },
+    {
+      "role": "rim/environment",
+      "direction": "soft environment reflection for waxy column highlight and petal specular droplets",
+      "colorTemp": "neutral",
+      "intensity": 0.3
+    },
+    {
+      "role": "exposure-tonemap",
+      "direction": "n/a",
+      "colorTemp": "n/a",
+      "intensity": 1.0,
+      "note": "ACESFilmicToneMapping, toneMappingExposure ~1.05, renderer.outputColorSpace = SRGBColorSpace. Soft ground contact shadow via a shadow-catcher plane or PCFSoftShadowMap directional light with low bias."
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [
+    "Petal translucency/backlighting is approximated with MeshPhysicalMaterial transmission; exact crepe-paper micro-wrinkle look may need displacement tuning after first render.",
+    "Staminal column anther placement is a procedural scatter along a curve, not a 1:1 anatomical copy of anther count/spacing.",
+    "Water droplets are a stylized instanced-highlight detail, not exact placement match to the photo."
+  ],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "White Hibiscus Flower hibiscus petal texture crepe flower stamen pistil column petal venation translucency",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": [
+      {
+        "record_id": "core.pbr-metalness",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[0]",
+        "score": 3.978257971977,
+        "snippets": [
+          "... Recognition cues: Metallic surfaces tint their reflections with the base color at grazing angles instead of showing white specular highlights; CS2 specifically uses a strict binary model \u2014 pure metal (1.0) or pure dielectric (0.0), no ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[0]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.pbr-orm-channel-packing",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[10]",
+        "score": 2.235108858347,
+        "snippets": [
+          "Convention of packing AO, Roughness, and Metalness grayscale maps into the R, G, B channels of a single texture to cut texture-fetch and VRAM cost. Quy \u01b0\u1edbc \u0111\u00f3ng g\u00f3i ba b\u1ea3n \u0111\u1ed3 grayscale AO, Roughness, Metalness v\u00e0o c\u00e1c k\u00eanh R, G, B c\u1ee7a m\u1ed9t ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[10]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.shader-mapping-srgb-linear-color-space-assignment",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.rendering_shader_mapping[12]",
+        "score": 2.192630097771,
+        "snippets": [
+          "The mandatory Three.js r152+ rule for tagging each texture as human-viewable color vs. mathematical data before assigning it to a material slot. Quy t\u1eafc b\u1eaft bu\u1ed9c t\u1eeb Three.js r152+ \u0111\u1ec3 g\u00e1n nh\u00e3n m\u1ed7i texture l\u00e0 m\u00e0u \u0111\u1ec3 ng\u01b0\u1eddi xem hay d\u1eef li\u1ec7u to\u00e1n h\u1ecdc ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.rendering_shader_mapping[12]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  },
+  "pbrExtractionHistory": [
+    {
+      "materialId": "petalMembrane",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_albedo.png",
+          "url": "petalmembrane_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_roughness.png",
+          "url": "petalmembrane_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_height.png",
+          "url": "petalmembrane_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_normal.png",
+          "url": "petalmembrane_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_ao.png",
+          "url": "petalmembrane_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "stamenColumn",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_albedo.png",
+          "url": "stamencolumn_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_roughness.png",
+          "url": "stamencolumn_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_height.png",
+          "url": "stamencolumn_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_normal.png",
+          "url": "stamencolumn_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_column/stamencolumn_ao.png",
+          "url": "stamencolumn_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "antherCream",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_albedo.png",
+          "url": "anthercream_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_roughness.png",
+          "url": "anthercream_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_height.png",
+          "url": "anthercream_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_normal.png",
+          "url": "anthercream_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_anther/anthercream_ao.png",
+          "url": "anthercream_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "stemCalyx",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_albedo.png",
+          "url": "stemcalyx_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_roughness.png",
+          "url": "stemcalyx_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_height.png",
+          "url": "stemcalyx_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_normal.png",
+          "url": "stemcalyx_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_stem/stemcalyx_ao.png",
+          "url": "stemcalyx_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ]
+}

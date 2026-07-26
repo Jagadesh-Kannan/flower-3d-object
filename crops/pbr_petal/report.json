@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "confidence": 0.86,
+  "estimatedFidelity": 0.86,
+  "targetThreshold": 0.7,
+  "materialId": "petalMembrane",
+  "sourceImage": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/petal_crop.png",
+  "outDir": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal",
+  "palette": [
+    "#D2E9F6",
+    "#C8DCE7",
+    "#DCF4FD",
+    "#7E696E",
+    "#BEBEC7"
+  ],
+  "maps": {
+    "albedo": {
+      "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_albedo.png",
+      "url": "petalmembrane_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+    },
+    "roughness": {
+      "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_roughness.png",
+      "url": "petalmembrane_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+    },
+    "height": {
+      "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_height.png",
+      "url": "petalmembrane_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+    },
+    "normal": {
+      "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_normal.png",
+      "url": "petalmembrane_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+    },
+    "ao": {
+      "path": "/Users/jagadesh/Documents/Srinidhi Workspace/flower-3d-object/crops/pbr_petal/petalmembrane_ao.png",
+      "url": "petalmembrane_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+    }
+  },
+  "diagnostics": {
+    "sourceWidth": 1314,
+    "sourceHeight": 1164,
+    "mapSize": 1024,
+    "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 1314,
+      "height": 1164
+    },
+    "mask": {
+      "backgroundColor": "#8C4F4E",
+      "backgroundNoise": 86.799,
+      "transparentPixelFraction": 0.3307,
+      "foregroundCoverage": 0.7039
+    },
+    "mapStats": {
+      "valueRange": 0.5231,
+      "heightP90Gradient": 0.03637,
+      "roughnessBase": 0.702,
+      "roughnessVariation": 0.073,
+      "normalStrength": 0.199,
+      "blurRadius": 21
+    },
+    "palette": [
+      "#D2E9F6",
+      "#C8DCE7",
+      "#DCF4FD",
+      "#7E696E",
+      "#BEBEC7"
+    ]
+  },
+  "warnings": [
+    "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+  ],
+  "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+}
